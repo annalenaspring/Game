@@ -53,6 +53,12 @@ public class BountyBase : MonoBehaviour
             Destroy(tempAudio, collectSound.length + 0.1f);
         }
 
+        // Kamera-Shake + Vibration
+        FindAnyObjectByType<OrbitCamera>()?.Shake();
+#if UNITY_IOS || UNITY_ANDROID
+        Handheld.Vibrate();
+#endif
+
         // Score hinzufügen
         ScoreManager.Instance?.AddScore(scoreValue);
 

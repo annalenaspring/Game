@@ -26,6 +26,11 @@ public class OrbitCamera : MonoBehaviour
     private bool originalSkyEnabled;
     private Camera overview;
     private float azimuth, elevation, halfWidth;
+    private Vector3 shakeOffset;
+
+    [Header("Collect Shake")]
+    public float shakeDuration = 0.25f;
+    public float shakeMagnitude = 0.4f;
 
     void Start()
     {
@@ -118,6 +123,24 @@ public class OrbitCamera : MonoBehaviour
         overview.clearFlags = CameraClearFlags.Skybox;
     }
 
+    public void Shake()
+    {
+        StartCoroutine(ShakeRoutine());
+    }
+
+    private System.Collections.IEnumerator ShakeRoutine()
+    {
+        float elapsed = 0f;
+        while (elapsed < shakeDuration)
+        {
+            float t = 1f - (elapsed / shakeDuration);
+            shakeOffset = Random.insideUnitSphere * shakeMagnitude * t;
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        shakeOffset = Vector3.zero;
+    }
+
     void OnDestroy()
     {
         if (overviewSky != null)
@@ -147,6 +170,6 @@ public class OrbitCamera : MonoBehaviour
         // Translate the framing without changing the logical orbit pivot.
         Vector3 framing = new Vector3((2f * screenCentre.x - 1f) * halfHeight * overview.aspect,
             (2f * screenCentre.y - 1f) * halfHeight, 0f);
-        transform.SetPositionAndRotation(centre - rotation * (Vector3.forward * distance + framing), rotation);
+        transform.SetPositionAndRotation(centre - rotation * (Vector3.forward * distance + framing) + shakeOffset, rotation);
     }
 }
