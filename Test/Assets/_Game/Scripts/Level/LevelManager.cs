@@ -137,6 +137,17 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// Wird aufgerufen wenn das finale Bounty gegessen wurde.
     /// </summary>
+    public void WinDelayed(float delay)
+    {
+        StartCoroutine(WinAfterDelay(delay));
+    }
+
+    private System.Collections.IEnumerator WinAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        Win();
+    }
+
     public void Win()
     {
         if (CurrentState != GameState.Playing) return;

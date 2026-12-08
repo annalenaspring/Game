@@ -130,3 +130,4 @@ MonoBehaviour:
   isFinalBounty: 1
   collectSound: {fileID: 8300000, guid: 4f6a2dc3ab97c42f198f8c37c38059eb, type: 3}
   collectVolume: 1
+  winDelay: 0.5
