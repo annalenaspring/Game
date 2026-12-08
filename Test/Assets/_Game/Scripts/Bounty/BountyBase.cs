@@ -42,7 +42,16 @@ public class BountyBase : MonoBehaviour
 
         // Sound abspielen (vor Destroy, da Objekt gleich weg ist)
         if (collectSound != null)
-            AudioSource.PlayClipAtPoint(collectSound, transform.position, collectVolume);
+        {
+            // 2D-Sound: immer gleich laut, kein räumlicher Effekt
+            GameObject tempAudio = new GameObject("BountySound");
+            AudioSource src = tempAudio.AddComponent<AudioSource>();
+            src.clip = collectSound;
+            src.spatialBlend = 0f; // 0 = 2D
+            src.volume = collectVolume;
+            src.Play();
+            Destroy(tempAudio, collectSound.length + 0.1f);
+        }
 
         // Score hinzufügen
         ScoreManager.Instance?.AddScore(scoreValue);
