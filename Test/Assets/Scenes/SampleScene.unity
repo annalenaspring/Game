@@ -547,10 +547,10 @@ MonoBehaviour:
   orbitSensitivity: 0.3
   zoomSensitivity: 0.05
   touchInput: {fileID: 0}
-  backgroundStyle: 0
+  backgroundStyle: 1
   gradientTop: {r: 0.7, g: 0.76, b: 0.82, a: 1}
   gradientBottom: {r: 0.96, g: 0.93, b: 0.88, a: 1}
-  backgroundBlur: 0.55
+  backgroundBlur: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
