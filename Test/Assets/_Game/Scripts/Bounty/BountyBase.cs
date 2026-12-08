@@ -59,12 +59,16 @@ public class BountyBase : MonoBehaviour
         // BountySpawner informieren → nächsten Bounty spawnen
         BountySpawner.Instance?.OnBountyCollected(this);
 
-        // Level abschliessen wenn Final-Bounty
+        // Level abschliessen wenn Final-Bounty (versetzt zum Collect-Sound)
         if (isFinalBounty)
-            LevelManager.Instance?.Win();
+            LevelManager.Instance?.WinDelayed(winDelay);
 
         Destroy(gameObject);
     }
+
+    [Header("Win Verzögerung")]
+    [Tooltip("Sekunden nach dem Collect-Sound bis der Win-Sound kommt")]
+    public float winDelay = 0.8f;
 
     // Optionale Animations-/Rotationslogik
     void Update()
