@@ -24,6 +24,9 @@ public class BountyBase : MonoBehaviour
     [Tooltip("Letzter Progress Bounty → schliesst das Level ab")]
     public bool isFinalBounty = false;
 
+    [Header("Audio")]
+    public AudioClip collectSound;
+
     // Damit der Bounty nicht mehrfach eingesammelt wird
     private bool collected = false;
 
@@ -35,6 +38,10 @@ public class BountyBase : MonoBehaviour
     {
         if (collected) return;
         collected = true;
+
+        // Sound abspielen (vor Destroy, da Objekt gleich weg ist)
+        if (collectSound != null)
+            AudioSource.PlayClipAtPoint(collectSound, transform.position);
 
         // Score hinzufügen
         ScoreManager.Instance?.AddScore(scoreValue);

@@ -128,3 +128,4 @@ MonoBehaviour:
   scoreValue: 100
   isProgressBounty: 1
   isFinalBounty: 0
+  collectSound: {fileID: 8300000, guid: efcdaabd88aa14d40b88536e546db390, type: 3}
