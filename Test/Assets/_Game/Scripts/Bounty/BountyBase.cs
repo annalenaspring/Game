@@ -26,6 +26,7 @@ public class BountyBase : MonoBehaviour
 
     [Header("Audio")]
     public AudioClip collectSound;
+    [Range(0f, 1f)] public float collectVolume = 1f;
 
     // Damit der Bounty nicht mehrfach eingesammelt wird
     private bool collected = false;
@@ -41,7 +42,7 @@ public class BountyBase : MonoBehaviour
 
         // Sound abspielen (vor Destroy, da Objekt gleich weg ist)
         if (collectSound != null)
-            AudioSource.PlayClipAtPoint(collectSound, transform.position);
+            AudioSource.PlayClipAtPoint(collectSound, transform.position, collectVolume);
 
         // Score hinzufügen
         ScoreManager.Instance?.AddScore(scoreValue);
