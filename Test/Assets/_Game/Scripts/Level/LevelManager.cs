@@ -21,6 +21,11 @@ public class LevelManager : MonoBehaviour
     [Header("Referenzen")]
     public SnakeTrail snakeTrail;
 
+    [Header("Audio")]
+    public AudioClip gameOverSound;
+    public AudioClip winSound;
+    private AudioSource audioSource;
+
     private bool replayArmed;
     private bool restarting;
     private int replayFinger = -1;
@@ -37,6 +42,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
         Instance = this;
+        audioSource = GetComponent<AudioSource>();
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (winPanel != null) winPanel.SetActive(false);
     }
@@ -124,7 +130,8 @@ public class LevelManager : MonoBehaviour
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
 
-        // TODO: Sound abspielen, Score anzeigen etc.
+        if (audioSource != null && gameOverSound != null)
+            audioSource.PlayOneShot(gameOverSound);
     }
 
     /// <summary>
@@ -140,7 +147,8 @@ public class LevelManager : MonoBehaviour
         if (winPanel != null)
             winPanel.SetActive(true);
 
-        // TODO: Highscore speichern etc.
+        if (audioSource != null && winSound != null)
+            audioSource.PlayOneShot(winSound);
     }
 
     /// <summary>
